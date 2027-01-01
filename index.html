@@ -1,0 +1,417 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Quality Part X · Team Desk</title>
+<style>
+:root{--c:#262523;--w:#f4efe8;--o:#c6ab7c;--g:color-mix(in srgb,var(--w) 7%,transparent);--l:color-mix(in srgb,var(--w) 13%,transparent);--m:color-mix(in srgb,var(--w) 58%,transparent)}
+*{box-sizing:border-box;margin:0}body{background:var(--c);color:var(--w);font:14px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;min-height:100dvh;padding:16px 16px 110px}
+button,input{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.shell{max-width:1180px;margin:auto;display:grid;grid-template-columns:200px 1fr;gap:16px}
+.glass{background:var(--g);border:1px solid var(--l);border-radius:24px;backdrop-filter:blur(20px)}
+nav{padding:14px;align-self:start;position:sticky;top:16px}nav strong{display:block;padding:4px 10px 16px;letter-spacing:.14em;font-size:12px}
+nav button{display:flex;justify-content:space-between;width:100%;padding:11px 12px;border-radius:12px;color:var(--m);text-align:left}
+nav button.on{background:var(--l);color:var(--w)}nav button.on:after{content:"●";color:var(--o);font-size:9px}
+main{padding:22px;min-width:0}h1{font-size:26px;font-weight:600;letter-spacing:-.02em}p{color:var(--m)}
+.find{display:flex;gap:8px;margin:18px 0;padding:6px;border-radius:999px;background:var(--g);border:1px solid var(--l)}
+.find input{flex:1;min-width:0;padding:8px 14px;outline:0;font-size:16px;cursor:text}
+.pill{padding:9px 16px;border-radius:999px;background:var(--w);color:var(--c);font-weight:600;white-space:nowrap}.ghost{background:var(--l);color:var(--w)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{padding:16px;border-radius:18px;background:var(--g);border:1px solid var(--l)}.card b{display:block;font-size:16px}
+.card div{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.card em{font-style:normal;color:var(--o);font-weight:700}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;padding:10px;border-radius:999px;background:color-mix(in srgb,var(--c) 85%,transparent);border:1px solid var(--l);z-index:3}
+.dock button{height:48px;min-width:48px;padding:0 14px;border-radius:999px;background:var(--w);color:var(--c);font-weight:700}.dock .ask{background:var(--o)}
+aside{position:fixed;right:16px;bottom:90px;width:min(370px,calc(100vw - 32px));height:min(520px,70dvh);display:none;flex-direction:column;background:var(--c);z-index:4}
+aside.on{display:flex;background:var(--c)}aside header{display:flex;justify-content:space-between;padding:16px;border-bottom:1px solid var(--l)}
+#log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}.msg{padding:10px 14px;border-radius:16px;background:var(--l);max-width:90%;flex:none}.me{align-self:flex-end;background:var(--o);color:var(--c)}
+aside form{display:flex;gap:8px;padding:10px}aside input{flex:1;min-width:0;background:var(--g);border-radius:999px;padding:10px 14px;font-size:16px}
+.note{font-size:12px;margin-top:18px}
+@media(max-width:760px){body{padding:10px 10px 100px}.shell{grid-template-columns:1fr}nav{position:static;display:flex;gap:4px;padding:6px}nav strong{display:none}nav button{justify-content:center}main{padding:16px}.find{flex-wrap:wrap;border-radius:20px}.find input{flex-basis:100%}}
+
+/* depth */
+body{background:radial-gradient(900px 500px at 70% -10%,color-mix(in srgb,var(--o) 22%,var(--c)),var(--c) 70%) fixed}
+.glass{box-shadow:inset 0 1px 0 var(--l),0 30px 60px #0008}
+.pill,.dock button,.fab,.share{box-shadow:0 5px 0 color-mix(in srgb,var(--c) 40%,var(--o)),0 12px 20px #0007;transition:.12s}
+.pill:active,.dock button:active,.fab:active,.share:active{translate:0 4px;box-shadow:0 1px 0 var(--o),0 4px 8px #0007}
+.dock button{background:var(--w)}.dock button.on{background:var(--o)}
+.grid{perspective:1000px}h2{font-size:13px;color:var(--m);grid-column:1/-1;margin-top:6px}
+.card{padding:0;overflow:hidden;transform-style:preserve-3d;transition:transform .18s;background:linear-gradient(160deg,color-mix(in srgb,var(--w) 13%,var(--c)),color-mix(in srgb,var(--w) 4%,var(--c)));box-shadow:inset 0 1px 0 var(--l),0 8px 0 -2px #0005,0 20px 30px #0007}
+.card .body{display:block;padding:14px 16px;margin:0}.card .row{display:flex;justify-content:space-between;gap:10px;margin:0;padding:6px 0;border-top:1px solid var(--l)}
+.card .ph{display:grid;place-items:center;height:130px;margin:0;background:color-mix(in srgb,var(--w) 9%,var(--c))}.ph svg{width:110px;filter:drop-shadow(0 10px 6px #0009)}.card img{display:block;width:100%;height:130px;object-fit:cover}
+.card .size{font-size:24px;font-weight:700;letter-spacing:.02em}.share{width:100%;margin-top:12px;padding:10px;border-radius:999px;background:var(--o);color:var(--c);font-weight:700}
+.fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;z-index:3;display:grid;place-items:center;color:var(--c);background:radial-gradient(circle at 32% 26%,var(--w),var(--o) 55%)}
+aside{bottom:165px;height:min(520px,62dvh)}#log .card{flex:none;width:85%}
+
+#bar{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}#bar select{flex:none;font:inherit;font-weight:600;color:var(--w);background:color-mix(in srgb,var(--w) 12%,var(--c));border:1px solid var(--l);border-radius:14px;padding:11px 12px;box-shadow:0 4px 0 #0006}#bar select:disabled{opacity:.45}#count{margin-bottom:10px}
+.part{position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+.part .ph{position:absolute;inset:0;height:auto}.part .ph svg{width:70%}
+.tag{position:absolute;top:10px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 82%,transparent);font-size:12px;font-weight:700}
+.nav{position:absolute;top:40%;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--c) 75%,transparent);border:1px solid var(--l);font-size:18px}
+.cap{position:relative;padding:34px 12px 12px;background:linear-gradient(transparent,var(--c) 55%)}.cap b,.cap p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.part .more{display:none}.part.open .more{display:block}.part.open p{white-space:normal}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr;gap:8px}.grid .card:not(.part){grid-column:1/-1}#log .part{width:62%}}
+.card .cap{display:block;margin:0}
+@media(max-width:760px){.find{flex-wrap:nowrap;border-radius:999px}.find input{flex-basis:0}.find .pill{padding:9px 12px}}
+
+/* live data */
+[hidden]{display:none!important}
+.part .ph img{width:100%;height:100%;object-fit:cover}.part .ph{overflow:hidden}
+.part.open{aspect-ratio:auto;min-height:0;grid-column:span 2}.part.open .ph{position:relative;inset:auto;height:auto;aspect-ratio:4/3}.part.open .ph img{object-fit:contain}.part.open .nav{top:26%}.part.open .cap{background:none;padding-top:12px}.part.open .cap b,.part.open .cap p{white-space:normal}
+.more .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--l)}.more .row span{text-align:right;overflow-wrap:anywhere}
+.card .row span{text-align:right;overflow-wrap:anywhere;white-space:pre-line}.card .row p{flex:none}
+.card img.car{height:auto;max-height:320px;object-fit:contain;cursor:pointer;background:color-mix(in srgb,var(--w) 6%,var(--c))}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start!important;margin:6px 0!important}.card .thumbs img{width:64px;height:64px;border-radius:10px;object-fit:cover;cursor:pointer}
+.card h3{font-size:14px;color:var(--o);margin-top:10px}
+#moreBtn{display:block;margin:18px auto 0}
+#box{position:fixed;inset:0;z-index:9;background:var(--c);display:grid;grid-template-rows:1fr auto;gap:10px;padding:14px}#box img{width:100%;height:100%;min-height:0;object-fit:contain}
+#say .pill{padding:9px 12px}.busy{opacity:.6}
+@media(max-width:760px){.grid .part.open{grid-column:1/-1}#log .part.open{width:100%}}
+
+/* search stays on screen */
+.find{position:sticky;top:8px;z-index:2;background:color-mix(in srgb,var(--w) 10%,var(--c));box-shadow:0 10px 24px #0008}#grid{scroll-margin-top:84px}
+/* equal filter boxes */
+#bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}#bar select{width:100%;min-width:0;height:46px;text-overflow:ellipsis}
+/* equal bottom buttons */
+.dock button{width:min(156px,42vw);height:48px;padding:0 6px;white-space:nowrap;font-size:13px}
+#pick{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:center;background:#000a;padding:16px}#pick>div{display:grid;gap:12px;width:min(360px,100%);padding:18px;background:var(--c)}#pick .pill{text-align:center;padding:13px;cursor:pointer}
+@media(max-width:760px){#bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brand{display:flex;justify-content:center;padding:2px 0 14px}.brand img{height:62px;width:auto}nav strong{display:none}
+</style></head><body>
+<header class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4ODgiIGhlaWdodD0iNDI2IiB2aWV3Qm94PSIzMCA1MCAyOTYgMTQyIj48ZGVmcz48bWFzayBpZD0iY3V0IiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNmZmYiLz48ZyBmaWxsPSIjMDAwIj48cG9seWdvbiBwb2ludHM9IjE1Ny4wMCwxNjguNTEgMTY1LjQ5LDE3Ny4wMCAxNTcuMDAsMTg1LjQ5IDE0OC41MSwxNzcuMDAiLz48Y2lyY2xlIGN4PSIxNjYiIGN5PSIxNDMiIHI9IjMuNSIvPjxwb2x5Z29uIHBvaW50cz0iMjEwLjAwLDk0LjAwIDIwMS41MCwxMDguNzIgMTg0LjUwLDEwOC43MiAxNzYuMDAsOTQuMDAgMTg0LjUwLDc5LjI4IDIwMS41MCw3OS4yOCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0NCAxNTgpIHJvdGF0ZSgyMTQuNikiPjxyZWN0IHg9Ii0yIiB5PSIxMDAiIHdpZHRoPSI0IiBoZWlnaHQ9IjgiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTEiIHI9IjIuNSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMDIgMTU4KSByb3RhdGUoMTQ1LjQpIj48cmVjdCB4PSItNSIgeT0iOTUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIvPjxyZWN0IHg9Ii04IiB5PSI5LjEiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxLjgiLz48cmVjdCB4PSItOCIgeT0iMTYuMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEuOCIvPjxyZWN0IHg9Ii04IiB5PSIyMy4xIiB3aWR0aD0iMTYiIGhlaWdodD0iMS44Ii8+PC9nPjwvZz48L21hc2s+PC9kZWZzPjxnIG1hc2s9InVybCgjY3V0KSI+PGNpcmNsZSBjeD0iOTAiIGN5PSIxMTAiIHI9IjM3Ljc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGVmZTgiIHN0cm9rZS13aWR0aD0iMTMiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjExMCIgcj0iNDYuNzUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y0ZWZlOCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtZGFzaGFycmF5PSI3LjMgNCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iMTEwIiByPSI4Ljc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNjNmFiN2MiIHN0cm9rZS13aWR0aD0iOC41Ii8+PGxpbmUgeDE9IjExNiIgeTE9IjEzNiIgeDI9IjE0NiIgeTI9IjE2NiIgc3Ryb2tlPSIjYzZhYjdjIiBzdHJva2Utd2lkdGg9IjEyIi8+PGNpcmNsZSBjeD0iMTUwIiBjeT0iMTcwIiByPSIxMyIgZmlsbD0iI2M2YWI3YyIvPjxyZWN0IHg9IjE1OCIgeT0iNzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4NSIgcng9IjgiIGZpbGw9IiNmNGVmZTgiLz48Y2lyY2xlIGN4PSIxOTMiIGN5PSI5NCIgcj0iMjkiIGZpbGw9IiNmNGVmZTgiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDQgMTU4KSByb3RhdGUoMjE0LjYpIj48cmVjdCB4PSItNS41IiB5PSIwIiB3aWR0aD0iMTEiIGhlaWdodD0iOTAiIHJ4PSI1IiBmaWxsPSIjZjRlZmU4Ii8+PHBhdGggZD0iTS01LjUgNzhMNS41IDc4UTExIDkyIDkgMTAzUTAgMTEzIC05IDEwM1EtMTEgOTIgLTUuNSA3OFoiIGZpbGw9IiNmNGVmZTgiLz48cmVjdCB4PSItNyIgeT0iNzQiIHdpZHRoPSIxNCIgaGVpZ2h0PSI0IiBmaWxsPSIjYzZhYjdjIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMiAxNTgpIHJvdGF0ZSgxNDUuNCkiPjxyZWN0IHg9Ii04IiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iNzYiIHJ4PSI3IiBmaWxsPSIjZjRlZmU4Ii8+PHJlY3QgeD0iLTUiIHk9IjcyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiNmNGVmZTgiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMTAwIiByPSIxNiIgZmlsbD0iI2Y0ZWZlOCIvPjwvZz48L2c+PHBhdGggZD0iTTIwNS41MCA5NC4wMCBMMTk5LjI1IDEwNC44MyBMMTg2Ljc1IDEwNC44MyBMMTgwLjUwIDk0LjAwIEwxODYuNzUgODMuMTcgTDE5OS4yNSA4My4xN1ogTTE4OS41IDk0YTMuNSAzLjUgMCAxIDAgNyAwYTMuNSAzLjUgMCAxIDAgLTcgMFoiIGZpbGw9IiNjNmFiN2MiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMiAxNTgpIHJvdGF0ZSgxNDUuNCkiPjxyZWN0IHg9Ii0yLjUiIHk9Ijk3LjUiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiNjNmFiN2MiLz48L2c+PC9zdmc+" alt="Quality Part X"></header><div class="shell">
+<nav class="glass"><strong>QUALITY PART X</strong><button data-v="parts" class="on">Parts</button><button data-v="tyres">Tyres &amp; Services</button></nav>
+<main class="glass"><h1 id="title"></h1><p id="sub"></p>
+<form class="find" id="find"><input id="q" autocomplete="off"><button type="button" class="pill ghost" id="photo">Photo</button><button class="pill">Search</button></form>
+<div id="bar"></div><p id="count"></p><div class="grid" id="grid"></div><button type="button" class="pill ghost" id="moreBtn" hidden>Show more</button></main></div>
+<div class="dock"><button data-v="parts">Parts</button><button data-v="tyres">Tyres &amp; Services</button></div>
+<button class="fab" id="open" aria-label="Open chat"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10.5h8"/></svg></button>
+<aside class="glass" id="chat"><header><b>Team Desk</b><button id="close">Close</button></header><div id="log"><div class="msg">Hello. Ask me about a part, a tyre size or a number plate.</div></div><form id="say"><button type="button" class="pill ghost" id="chatPhoto" aria-label="Send a photo">Photo</button><input id="text" placeholder="Type a message" autocomplete="off"><button class="pill">Send</button></form></aside>
+<div id="pick" hidden><div class="glass"><label class="pill">Take photo<input type="file" accept="image/*" capture="environment" hidden></label><label class="pill">Upload photo<input type="file" accept="image/*" hidden></label><button type="button" class="pill ghost">Cancel</button></div></div>
+<div id="box" hidden><img alt="Photo"><button type="button" class="pill">Close</button></div>
+<script>
+/* Public addresses only. No secret keys belong in this file. */
+const PARTS_FN = "https://qgdeuciwcpzmkvxfnssk.supabase.co/functions/v1/";
+const TYRE_FN = "https://xhymqbsazrxeyhdacwar.supabase.co/functions/v1/";
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const placeholder = '<svg viewBox="0 0 100 60" fill="none" stroke="#f4efe8" stroke-width="3"><path d="M12 16h48q30 4 30 14T60 46H12q-8-15 0-30z"/><circle cx="64" cy="30" r="9" stroke="#c6ab7c"/></svg>';
+const when = v => v ? new Date(v).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "";
+const row = (a, b) => b === "" || b == null ? "" : `<div class="row"><p>${esc(a)}</p><span>${esc(b)}</span></div>`;
+
+async function call(base, name, body) {
+  const headers = { "Content-Type": "application/json" };
+  const res = await fetch(base + name, { method: "POST", headers, body: JSON.stringify(body || {}), signal: AbortSignal.timeout(45000) });
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data) throw new Error((data && data.error) || "HTTP " + res.status);
+  return data;
+}
+
+/* ---------- parts ---------- */
+let parts = [], partsById = new Map(), partsState = "loading", shown = 48;
+async function loadParts() {
+  partsState = "loading";
+  try {
+    parts = (await call(PARTS_FN, "desk-parts")).parts;
+    partsById = new Map(parts.map(p => [p.id, p]));
+    partsState = "ok";
+  } catch (e) { console.error(e); partsState = "error"; }
+  if (view == "parts") { filters(); draw(); }
+}
+const flat = s => String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, "");
+const hay = p => p._h || (p._h = flat([p.name, p.type, p.make, p.model, p.year, p.position, p.direction, p.partNumber, p.barcode, p.location, p.notes, p.manufacturer, p.handwritten, ...p.otherNumbers, ...p.custom.map(c => c[1])].join(" ")));
+const F = [["make", "Make"], ["model", "Model"], ["year", "Year"], ["type", "Part type"]], sel = {};
+function filters() {
+  $("bar").innerHTML = F.map(([k, l]) => {
+    const pool = parts.filter(p => k != "model" || p.make == sel.make), o = [...new Set(pool.map(p => p[k]).filter(Boolean))].sort();
+    return `<select data-k="${k}" aria-label="${l}"${k == "model" && !sel.make ? " disabled" : ""}><option value="">${l}</option>${o.map(v => `<option${sel[k] == v ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+  }).join("");
+}
+$("bar").onchange = e => { const k = e.target.dataset.k; sel[k] = e.target.value; if (k == "make") sel.model = ""; shown = 48; filters(); draw(); };
+function filtered() {
+  const words = $("q").value.trim().split(/\s+/).map(flat).filter(Boolean);
+  return parts.filter(p => F.every(([k]) => !sel[k] || p[k] == sel[k]) && words.every(w => hay(p).includes(w)));
+}
+function partCard(p) {
+  const n = p.photos.length;
+  const details = [["Quantity", p.quantity], ["Direction", p.direction], ["Location", p.location], ["Part number", p.partNumber], ["Other numbers", p.otherNumbers.join(", ")], ["Barcode", p.barcode], ["Maker", p.manufacturer], ["Handwritten note", p.handwritten], ["Condition", p.condition], ["Notes", p.notes], ...p.custom, ["Added", when(p.added)]]
+    .map(r => row(r[0], r[1])).join("") + p.moves.map(m => row(m.type == "add" ? "Added " + m.qty : "Used " + m.qty, [m.by, when(m.at)].filter(Boolean).join(" · "))).join("");
+  return `<article class="card part" data-id="${esc(p.id)}" data-i="0"><div class="ph">${n ? `<img src="${esc(p.photos[0])}" alt="${esc(p.name)}" loading="lazy">` : placeholder}</div>` +
+    (n ? `<span class="tag" style="left:10px"><span class="no">1</span> / ${n}</span>` : "") + `<span class="tag" style="right:10px">Qty ${esc(p.quantity)}</span>` +
+    (n > 1 ? '<button type="button" class="nav" data-d="-1" style="left:8px" aria-label="Previous photo">‹</button><button type="button" class="nav" data-d="1" style="right:8px" aria-label="Next photo">›</button>' : "") +
+    `<div class="cap"><b>${esc([p.name, p.type].filter(Boolean).join(" - "))}</b><p>${esc([p.make, p.model, p.year].filter(Boolean).join(" - "))}</p><p>${esc([p.position, p.direction].filter(Boolean).join(" - "))}</p><div class="more">${details}</div></div></article>`;
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest(".part");
+  if (!c) return;
+  const p = partsById.get(c.dataset.id), a = e.target.closest(".nav");
+  if (a) {
+    const n = p.photos.length, i = (+c.dataset.i + +a.dataset.d + n) % n;
+    c.dataset.i = i; c.querySelector(".no").textContent = i + 1; c.querySelector(".ph img").src = p.photos[i];
+    return;
+  }
+  if (e.target.closest(".ph") && c.classList.contains("open") && p.photos.length) return zoom(p.photos[+c.dataset.i]);
+  c.classList.toggle("open"); c.style.transform = "";
+});
+
+/* ---------- tyres and services ---------- */
+const records = new Map(); /* everything rendered, so Share can find it */
+const recId = r => r.type + ":" + r.id;
+function thumbs(list) { return list.length ? `<div class="thumbs">${list.map(u => `<img class="zoom" src="${esc(u)}" alt="Tyre photo" loading="lazy">`).join("")}</div>` : ""; }
+function lines(r) {
+  if (r.type == "inspection") return [
+    ["Vehicle", r.make], ["Mileage", r.mileage], ["Inspector", r.employee],
+    ...r.tyres.map(t => [t.pos, [t.status == "red" ? "URGENT" : t.status == "adv" ? "Advisory" : "OK", t.brand, t.size, t.tread != null ? t.tread + " mm" : "", t.dot ? "DOT " + t.dot : "", ...t.flags, t.reason].filter(Boolean).join(" · ")]),
+    ["Notes", r.notes]];
+  const out = [];
+  r.items.forEach((i, n) => {
+    if (n) out.push(["Also", i.title]);
+    out.push(["Condition", i.condition], ["Position", i.positions], ["Quantity", i.qty || ""], ["Brand", i.brand], ["Repair", i.repair]);
+  });
+  out.push(["Employee", r.employee], ["Notes", r.notes]);
+  return out;
+}
+const titleOf = r => r.type == "inspection" ? "Tyre inspection" : r.items[0].title;
+function recordCard(r) {
+  records.set(recId(r), r);
+  return `<article class="card">${r.photo ? `<img class="car zoom" src="${esc(r.photo)}" alt="Car photo" loading="lazy">` : ""}<div class="body"><b>${esc(titleOf(r))}</b><p>${esc([r.plate, when(r.at)].filter(Boolean).join(" · "))}</p>${lines(r).map(l => row(l[0], l[1])).join("")}${r.type == "inspection" ? r.tyres.filter(t => t.photos.length).map(t => `<h3>${esc(t.pos)}</h3>${thumbs(t.photos)}`).join("") : ""}<button type="button" class="share" data-r="${esc(recId(r))}">Share</button></div></article>`;
+}
+const stockCard = s => `<article class="card"><div class="body"><span class="size">${esc(s.size)}</span><br><em>${s.total ? s.total + " in stock" + (s.total <= 4 ? " · low" : "") : "Out of stock"}</em>${s.rows.map(w => row([w.location || "No location", w.brand].filter(Boolean).join(" · "), w.qty)).join("")}${[...new Set(s.notes || s.rows.map(w => w.notes))].filter(n => n && n != "Quick restock batch").map(n => row("Note", n)).join("")}</div></article>`;
+
+const findSize = t => { const m = String(t).match(/^\s*(\d{3})\s*[\/\\\- ]?\s*(\d{2})\s*[\/\\\- ]?\s*(?:z?r\s*)?(\d{2})\s*[a-z]?\s*$/i); return m ? `${m[1]}/${m[2]}/${m[3]}` : null; };
+/* same rule as the tyre site: digits first means a size, letters mean a plate */
+const formatSize = v => { const d = String(v).replace(/\D/g, "").slice(0, 7); return d.slice(0, 3) + (d.length > 3 ? "/" + d.slice(3, 5) : "") + (d.length > 5 ? "/" + d.slice(5) : ""); };
+const sizeOf = t => findSize(t) || (/^[\d\/\s-]+c?$/i.test(t) && t.replace(/\D/g, "").length >= 5 ? formatSize(t) : null);
+const askTyres = text => call(TYRE_FN, "desk-tyres", sizeOf(text) ? { size: sizeOf(text) } : { plate: text });
+
+let latest = null, latestState = "loading", found = null, query = "", searchNo = 0;
+/* like the site: only today's work (device's local day); older records are found by search */
+const todays = () => { const start = new Date().setHours(0, 0, 0, 0); return latest.filter(r => new Date(r.at) >= start); };
+async function loadLatest(silent) {
+  if (!silent) latestState = "loading";
+  try { latest = (await call(TYRE_FN, "desk-tyres", {})).records; latestState = "ok"; }
+  catch (e) { console.error(e); if (!silent) latestState = "error"; }
+  if (view == "tyres") draw();
+}
+async function searchTyres(text) {
+  const no = ++searchNo;
+  query = text; found = { loading: true }; draw(); $("grid").scrollIntoView();
+  try { const d = await askTyres(text); if (no == searchNo) found = sizeOf(text) ? { stock: d.stock, records: [] } : d; } /* a size search shows the stock only */
+  catch (e) { console.error(e); if (no == searchNo) found = { error: true }; }
+  if (no == searchNo && view == "tyres") draw();
+}
+const resultCards = d => d.stock.map(stockCard).join("") + d.records.map(recordCard).join("");
+
+/* ---------- page ---------- */
+const V = { parts: ["Parts", "Search by name, part number or vehicle.", "e.g. headlight Golf"], tyres: ["Tyres & Services", "Type a tyre size or a plate, or add a photo.", "205/55/16 or AB12 CDE"] };
+let view = "parts";
+const retry = (what, k) => `<p>Could not load ${what}. <button type="button" class="pill ghost" data-retry="${k}">Try again</button></p>`;
+function draw() {
+  let h = ""; $("count").textContent = ""; $("moreBtn").hidden = true;
+  if (view == "parts") {
+    if (partsState == "loading") h = "<p>Loading parts…</p>";
+    else if (partsState == "error") h = retry("the parts", "parts");
+    else {
+      const l = filtered();
+      $("count").textContent = l.length + " parts";
+      $("moreBtn").hidden = l.length <= shown;
+      h = l.slice(0, shown).map(partCard).join("") || "<p>Nothing matches that search.</p>";
+    }
+  } else {
+    if (found) h = '<h2>Search results</h2><button type="button" class="pill ghost" id="back">Back to today\'s services</button>' + (found.loading ? "<p>Searching…</p>" : found.error ? "<p>Search failed. Please try again.</p>" : resultCards(found) || `<p>Nothing found for ${esc(query)}.</p>`);
+    else h = "<h2>Today's services</h2>" + (latestState == "loading" ? "<p>Loading…</p>" : latestState == "error" ? retry("the services", "tyres") : todays().map(recordCard).join("") || "<p>No services yet today.</p>");
+  }
+  $("grid").innerHTML = h;
+}
+$("moreBtn").onclick = () => { shown += 48; draw(); };
+document.addEventListener("click", e => { const b = e.target.closest("[data-retry]"); if (!b) return; if (b.dataset.retry == "parts") loadParts(); else loadLatest(); draw(); });
+let timer;
+$("q").oninput = e => {
+  if (view == "parts") { clearTimeout(timer); timer = setTimeout(() => { shown = 48; draw(); }, 200); }
+  else {
+    const v = e.target.value;
+    if (/^\s*\d[\d\/\s-]*$/.test(v)) { const f = formatSize(v); if (f != v) e.target.value = f; }
+    if (!v) { searchNo++; found = null; draw(); }
+  }
+};
+document.addEventListener("click", e => { if (e.target.id == "back") { searchNo++; found = null; $("q").value = ""; draw(); } });
+$("find").onsubmit = e => {
+  e.preventDefault();
+  const q = $("q").value.trim();
+  $("q").blur();
+  if (view == "parts") { shown = 48; draw(); }
+  else if (q) searchTyres(q);
+  else { found = null; draw(); }
+};
+function show(v) {
+  view = v; searchNo++; found = null; shown = 48;
+  const [t, s, h] = V[v];
+  $("title").textContent = t; $("sub").textContent = s; $("q").placeholder = h; $("q").value = "";
+  $("photo").hidden = v == "parts"; $("bar").hidden = v != "parts"; $("bar").style.display = v == "parts" ? "" : "none";
+  if (v == "parts") filters();
+  document.querySelectorAll("nav button,.dock button").forEach(b => b.classList.toggle("on", b.dataset.v == v));
+  draw();
+}
+document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => show(b.dataset.v));
+
+/* ---------- photos ---------- */
+function zoom(src) { $("box").querySelector("img").src = src; $("box").hidden = false; }
+$("box").querySelector("button").onclick = () => { $("box").hidden = true; };
+document.addEventListener("click", e => { const i = e.target.closest("img.zoom"); if (i) zoom(i.src); });
+async function shrink(file) {
+  const img = await createImageBitmap(file), k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.85);
+}
+async function readPlate(dataUrl) {
+  const d = await call(TYRE_FN, "read-plate", { image: dataUrl.split(",")[1] });
+  return d.plate && d.plate != "NONE" ? d.plate : "";
+}
+/* A photo is first looked at by the chat (car, tyre or part). Plates are read by the same reader the tyre site uses. */
+async function lookAt(dataUrl, message) {
+  let d = null;
+  try { d = await call(PARTS_FN, "desk-chat", { image: dataUrl, message }); } catch (e) { console.warn(e); }
+  if (d && (d.kind == "size" || d.kind == "parts")) return d;
+  if (!d || d.kind == "car_photo" || d.error) { const plate = await readPlate(dataUrl).catch(() => ""); if (plate) return { kind: "plate", plate }; }
+  return d && d.kind == "talk" ? d : { kind: "talk", reply: "I could not read that photo. Try a closer, clearer one." };
+}
+async function tyrePhoto(f) {
+  const sub = V.tyres[1];
+  $("sub").textContent = "Reading the photo…";
+  try {
+    const d = await lookAt(await shrink(f));
+    const text = d.kind == "plate" ? d.plate : d.kind == "size" ? d.size : "";
+    $("sub").textContent = text ? "Read from photo: " + text + ". Check it is correct." : "Could not read a plate or tyre size. Try a clearer photo.";
+    if (text && view == "tyres") { $("q").value = text; searchTyres(text); }
+  } catch (err) { console.error(err); $("sub").textContent = sub + " (That photo could not be read.)"; }
+}
+
+/* ---------- share: card image with the car photo ---------- */
+async function makeCard(r) {
+  let img = null;
+  if (r.photo) try { const b = await (await fetch(r.photo, { mode: "cors" })).blob(); img = await createImageBitmap(b); } catch (e) { console.warn("photo", e); }
+  const W = 800, pad = 30, font = "system-ui,'Segoe UI',Tahoma,sans-serif", c = document.createElement("canvas"), x = c.getContext("2d");
+  x.font = "26px " + font;
+  const wrap = t => { const out = []; for (const part of String(t).split("\n")) { let line = ""; for (const ch of part.split(/(\s+)/)) { if (line && x.measureText(line + ch).width > W - pad * 2) { out.push(line); line = ch.trimStart(); } else line += ch; } out.push(line); } return out; };
+  const text = lines(r).filter(l => l[1] !== "" && l[1] != null).flatMap(l => wrap(l[0] + ": " + l[1]));
+  const ph = img ? Math.round(W * img.height / img.width) : 0;
+  c.width = W; c.height = ph + 140 + text.length * 38 + pad;
+  x.fillStyle = "#262523"; x.fillRect(0, 0, W, c.height);
+  if (img) x.drawImage(img, 0, 0, W, ph);
+  x.fillStyle = "#c6ab7c"; x.font = "bold 38px " + font; x.fillText(titleOf(r), pad, ph + 55);
+  x.fillStyle = "#f4efe8"; x.font = "28px " + font; x.fillText([r.plate, when(r.at)].filter(Boolean).join("  ·  "), pad, ph + 100);
+  x.font = "26px " + font;
+  text.forEach((t, i) => x.fillText(t, pad, ph + 150 + i * 38));
+  const blob = await new Promise(res => c.toBlob(res, "image/jpeg", 0.92));
+  return new File([blob], (flat(r.plate) || "service") + ".jpg", { type: "image/jpeg" });
+}
+const cardFiles = new Map(); /* a second tap shares at once on phones that refuse to share after a wait */
+async function share(btn) {
+  const id = btn.dataset.r, r = records.get(id);
+  btn.disabled = true; btn.textContent = "Preparing…";
+  let label = "Share";
+  try {
+    if (!cardFiles.has(id)) cardFiles.set(id, await makeCard(r));
+    const file = cardFiles.get(id);
+    if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  } catch (e) {
+    if (e.name == "NotAllowedError") label = "Tap again to share";
+    else if (e.name != "AbortError") { console.error(e); label = "Could not share"; }
+  }
+  btn.disabled = false; btn.textContent = label;
+}
+document.addEventListener("click", e => { const b = e.target.closest(".share"); if (b) share(b); });
+
+/* ---------- 3D tilt (mouse only) ---------- */
+document.addEventListener("pointermove", e => {
+  if (e.pointerType != "mouse") return;
+  document.querySelectorAll(".card:not(.open)").forEach(c => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = Math.abs(x) < .5 && Math.abs(y) < .5 && r.height < 520 ? `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(14px)` : "";
+  });
+});
+
+/* ---------- chat ---------- */
+let prevSpec = null, asking = false, chatAr = false;
+$("open").onclick = () => $("chat").classList.toggle("on");
+$("close").onclick = () => $("chat").classList.remove("on");
+function add(t, c = "msg") { const d = document.createElement("div"); d.className = c; d.dir = "auto"; d.textContent = t; $("log").append(d); d.scrollIntoView(); return d; }
+function addCards(h) { const first = $("log").children.length; $("log").insertAdjacentHTML("beforeend", h); $("log").children[first]?.scrollIntoView({ block: "nearest" }); }
+const MAX_PARTS = 4;
+let offer = null; /* services of the last size, shown only if the person says yes */
+async function answer(d, ar) {
+  offer = null;
+  if (d.reply) add(d.reply);
+  if (d.kind == "parts") {
+    prevSpec = d.spec;
+    if (partsState != "ok") await loadParts();
+    const best = d.ids.slice(0, MAX_PARTS).map(i => partsById.get(i)).filter(Boolean);
+    addCards(best.map(partCard).join(""));
+    if (d.total > best.length) add(ar ? `هذه أقرب ${best.length} من ${d.total}. أضف الموديل أو السنة أو الجهة لتضييق البحث.` : `These are the closest ${best.length} of ${d.total}. Add the model, year or side to narrow it down.`);
+  } else if (d.kind == "size") {
+    const res = await askTyres(d.size), total = res.stock.reduce((n, x) => n + x.total, 0);
+    add(ar ? `${d.size}: المتوفر ${total}.` : `${d.size}: ${total} in stock.`);
+    addCards(res.stock.map(stockCard).join(""));
+    if (res.records.length) {
+      offer = { size: d.size, records: res.records };
+      add(ar ? "هل تريد عرض آخر الخدمات على نفس المقاس؟" : "Would you like to see the latest services for this size?");
+    }
+  } else if (d.kind == "plate") {
+    const res = await askTyres(d.plate);
+    add(ar ? `${d.plate}: عدد السجلات ${res.records.length}.` : `${d.plate}: ${res.records.length} record(s).`);
+    addCards(res.records.slice(0, 3).map(recordCard).join(""));
+    if (res.records.length > 3) add(ar ? "ابحث في تبويب الإطارات لرؤية كل السجلات." : "Search in the Tyres tab to see all records.");
+  }
+}
+const YES = /^(نعم|اي|أي|ايه|إيه|ايوه|أيوه|اجل|أجل|تمام|طيب|اوك|اوكي|اعرض|اعرضها|yes|yeah|yep|ok|okay|sure|show)(\s+(please|them|اعرض|اعرضها|من فضلك))?[\s.!؟?]*$/i;
+const NO = /^(لا|كلا|مو|no|nope)(\s+(thanks|شكرا|شكراً))?[\s.!؟?]*$/i;
+const THANKS = /^(شكرا|شكراً|مشكور|يعطيك العافية|thanks|thank you|thx)[\s.!]*$/i;
+/* replies that need no AI (and use none of the free quota) */
+function quick(q, ar) {
+  if (offer && YES.test(q)) {
+    const o = offer; offer = null;
+    add(ar ? `آخر الخدمات على ${o.size}:` : `Latest services for ${o.size}:`);
+    addCards(o.records.slice(0, 3).map(recordCard).join(""));
+    return true;
+  }
+  if (offer && NO.test(q)) { offer = null; add(ar ? "تمام. هل تحتاج شيئاً آخر؟" : "Okay. Anything else?"); return true; }
+  if (THANKS.test(q)) { add(ar ? "العفو 👋" : "You're welcome 👋"); return true; }
+  return false;
+}
+async function ask(message, image) {
+  if (asking) return;
+  asking = true;
+  if (/[a-z\u0621-\u064a]/i.test(message)) chatAr = /[\u0621-\u064a]/.test(message);
+  const ar = chatAr, wait = add("…");
+  try {
+    const d = image ? await lookAt(image, message) : await call(PARTS_FN, "desk-chat", { message, prev: prevSpec });
+    wait.remove();
+    await answer(d, ar);
+  } catch (e) { console.error(e); wait.remove(); add(ar ? "تعذر الاتصال. حاول مرة أخرى." : "Could not connect. Please try again."); }
+  asking = false;
+}
+$("say").onsubmit = e => { e.preventDefault(); const q = $("text").value.trim(); if (!q || asking) return; $("text").value = ""; add(q, "msg me");
+  if (/[a-z\u0621-\u064a]/i.test(q)) chatAr = /[\u0621-\u064a]/.test(q);
+  if (!quick(q, chatAr)) ask(q);
+};
+async function chatPhoto(f) {
+  if (asking) return;
+  const message = $("text").value.trim(); $("text").value = "";
+  add(message ? "Photo · " + message : "Photo", "msg me");
+  try { await ask(message, await shrink(f)); } catch (err) { console.error(err); add("That photo could not be opened."); }
+}
+let photoFor = tyrePhoto;
+const choose = handler => { photoFor = handler; $("pick").hidden = false; };
+$("photo").onclick = () => choose(tyrePhoto);
+$("chatPhoto").onclick = () => choose(chatPhoto);
+$("pick").onclick = e => { if (e.target.id == "pick" || e.target.closest("button")) $("pick").hidden = true; };
+$("pick").onchange = e => { const f = e.target.files[0]; e.target.value = ""; $("pick").hidden = true; if (f) photoFor(f); };
+$("log").style.whiteSpace = "pre-line";
+const hour = new Date().getHours();
+$("log").innerHTML = "";
+[`${hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening"} 👋 Welcome to Team Desk.`,
+  "Ask me about a part, a tyre size or a number plate, or send a photo.",
+  "أهلاً وسهلاً، يمكنك الكتابة بالعربية أيضاً."].forEach(t => add(t));
+show("parts");
+loadParts();
+loadLatest();
+setInterval(() => loadLatest(true), 300000); /* new work appears, and yesterday's disappears after midnight */
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadLatest(true); });
+</script></body></html>
